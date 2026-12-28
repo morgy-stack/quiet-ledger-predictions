@@ -70,8 +70,8 @@ class Rules(unittest.TestCase):
 
     def test_book_limits_and_bars(self):
         c = contract("x-by-december-31")
-        self.assertEqual(plan([c], [book(size=300)])[0].qty, 300)
-        self.assertEqual(plan([c], [book(total=10_000)])[0].qty, 800)
+        self.assertEqual(plan([c], [book(size=200)])[0].qty, 200)
+        self.assertEqual(plan([c], [book(total=2_000)])[0].qty, 160)
         self.assertEqual(plan([c], [book(size=20)]), [])
         self.assertEqual(plan([c], [book()], barred=[c.symbol]), [])
 
@@ -123,12 +123,13 @@ class Loop(unittest.TestCase):
         return b
 
     def test_buys_to_the_cap_then_holds_with_rising_tags(self):
-        for _ in range(8):
+        for _ in range(50):
             self.bot.cycle()
         ids = [o["client_order_id"] for o in self.venue.sent]
         self.assertEqual(ids, [f"mf1.abcdef12.{i + 1}" for i in range(len(ids))])
-        self.assertEqual(len(ids), 3)
+        self.assertIn(len(ids), (40, 41))
         self.assertLessEqual(self.venue.held[self.c.symbol][1], 10_000)
+        self.assertGreater(self.venue.held[self.c.symbol][1], 9_900)
         self.assertTrue(all(o["asset_class"] == "prediction" and isinstance(o["qty"], str) for o in self.venue.sent))
 
     def test_lost_answer_repeats_the_same_order_after_a_restart(self):

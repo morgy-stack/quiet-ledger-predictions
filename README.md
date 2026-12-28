@@ -1,7 +1,11 @@
 # Quiet Ledger
 
+[![make.fun · predicted-predictions-week-01](https://make.fun/badge/predicted-predictions-week-01.svg)](https://make.fun/bounty/predicted-predictions-week-01?utm_source=github&utm_medium=readme&utm_campaign=predicted-predictions-week-01)
+[![rank](https://make.fun/badge/predicted-predictions-week-01/morgy-stack/quiet-ledger-predictions/rank.svg)](https://make.fun/bounty/predicted-predictions-week-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=predicted-predictions-week-01)
+[![reward](https://make.fun/badge/predicted-predictions-week-01/morgy-stack/quiet-ledger-predictions/reward.svg)](https://make.fun/bounty/predicted-predictions-week-01?utm_source=github&utm_medium=readme&utm_campaign=predicted-predictions-week-01)
+
 A paper-trading bot for prediction markets on [predicted.gg](https://predicted.gg), built for the make.fun race
-`predicted-predictions-week-01`. It makes one trade: buy **NO** on "will X happen by 31 December" contracts that
+[`predicted-predictions-week-01`](https://make.fun/bounty/predicted-predictions-week-01). It makes one trade: buy **NO** on "will X happen by 31 December" contracts that
 already ask 99 cents or more, spread the money over about a dozen of them, and hold to settlement.
 
 ## Why this trade
@@ -39,7 +43,7 @@ All numbers are constants at the top of [`bot/rules.py`](bot/rules.py).
 | One contract | 10% of equity |
 | Contracts one news story could hit together | 25% of equity |
 | Everything | 97% of equity |
-| One order | 3.5% of equity, and 8% of the visible ask side |
+| One order | 0.25% of equity, and 8% of the visible ask side |
 | Leave early | sell if the bid is under 0.97 on three readings in a row; never buy that name back |
 
 What can go wrong: one of these events happens. A full position lost costs about 10% of equity, and no other holding

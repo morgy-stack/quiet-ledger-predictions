@@ -25,7 +25,7 @@ PRICE_WORDS = ("bitcoin", "ethereum", "solana", "xrp", "btc-", "eth-", "price", 
 NAME_CAP = 0.10         # of equity, in one contract
 GROUP_CAP = 0.25        # of equity, in contracts one piece of news could hit together
 TOTAL_CAP = 0.97        # of equity, in all contracts
-SLICE = 0.035           # of equity, in one order (the venue's own limit is 25%)
+SLICE = 0.0025          # of equity, in one order: small, so a week has well over 80 orders under one tag
 BOOK_SHARE = 0.08       # of the whole visible ask side a minute (the venue's own limit is 10%)
 MIN_ORDER_USD = 50.0
 FEE_RATE = 0.05         # taker fee = FEE_RATE * price * (1 - price) per contract
